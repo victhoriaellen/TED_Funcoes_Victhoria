@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TED - Funções em JavaScript</title>
+</head>
+<body>
+  <h1>Trabalho Efetivo Discente - Funções em JavaScript</h1>
+  <p>Abra o console do navegador (F12) para ver o resultado.</p>
+
+  <script>
+    
+    function calcularTotal(preco, quantidade) {
+      return preco * quantidade;
+    }
+
+  
+    function aplicarDesconto(total) {
+      if (total > 100) {
+        return total * 0.9; 
+      } else {
+        return total; 
+      }
+    }
+
+    function exibirResumo(total, totalComDesconto) {
+      console.log("=== RESUMO DA COMPRA ===");
+      console.log("Valor total antes do desconto: R$ " + total.toFixed(2));
+      console.log("Valor final com desconto: R$ " + totalComDesconto.toFixed(2));
+
+      document.write("<h2>Resumo da Compra</h2>");
+      document.write("<p><strong>Valor total antes do desconto:</strong> R$ " + total.toFixed(2) + "</p>");
+      document.write("<p><strong>Valor final com desconto:</strong> R$ " + totalComDesconto.toFixed(2) + "</p>");
+    }
+
+    
+    let preco = parseFloat(prompt("Digite o preço unitário do produto:"));
+    let quantidade = parseInt(prompt("Digite a quantidade comprada:"));
+
+  
+    let total = calcularTotal(preco, quantidade);
+    let totalComDesconto = aplicarDesconto(total);
+
+   
+    exibirResumo(total, totalComDesconto);
+  </script>
+</body>
+</html>
